@@ -1,3 +1,43 @@
+<?php
+require_once 'functions.php';
+
+// Task 2: all course data stored in one array
+$featuredCourses = [
+    [
+        "title" => "Web Development Basics",
+        "description" => "Learn HTML, CSS and the basics of building websites.",
+        "image" => "https://picsum.photos/id/0/400/250",
+        "alt" => "Laptop with code on the screen",
+        "category" => ["Level" => "Beginner", "Length" => "6 weeks"]
+    ],
+    [
+        "title" => "Programming Basics",
+        "description" => "Start with variables, loops and simple problem solving.",
+        "image" => "https://picsum.photos/id/180/400/250",
+        "alt" => "Computer and notes on a desk",
+        "category" => ["Level" => "Beginner", "Length" => "5 weeks"]
+    ],
+    [
+        "title" => "Mathematics",
+        "description" => "Revise algebra, geometry and statistics step by step.",
+        "image" => "https://picsum.photos/id/119/400/250",
+        "alt" => "Mathematics notes and a calculator",
+        "category" => ["Level" => "Intermediate", "Length" => "4 weeks"]
+    ],
+    [
+        "title" => "English Writing",
+        "description" => "Improve your grammar, essays and reports.",
+        "image" => "https://picsum.photos/id/24/400/250",
+        "alt" => "Open book on a table",
+        "category" => ["Level" => "Intermediate", "Length" => "4 weeks"]
+    ]
+];
+
+// Tasks 3-5: use the functions from functions.php
+$beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+$courseSummaries = getCourseSummaries($featuredCourses);
+$totalWeeks      = getTotalWeeks($featuredCourses);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,7 +71,6 @@
     </nav>
   </header>
 
-  <!-- Page layout: main + sidebar (CSS Grid) -->
   <div class="page-layout">
 
     <main>
@@ -46,38 +85,47 @@
         </figure>
       </section>
 
-      <!-- Courses (Flexbox cards) -->
+      <!-- All Courses (foreach loop) -->
       <section id="courses">
         <h2>Popular Courses</h2>
         <div class="card-group">
+          <?php foreach ($featuredCourses as $course): ?>
           <article class="card">
-            <img src="https://picsum.photos/id/0/400/250" alt="Laptop with code on the screen">
-            <h3>Web Development</h3>
-            <p>Learn HTML, CSS and the basics of building websites.</p>
+            <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+            <h3><?= $course["title"] ?></h3>
+            <p><?= $course["description"] ?></p>
+            <p><strong><?= $course["category"]["Level"] ?></strong> &middot; <?= $course["category"]["Length"] ?></p>
             <a href="#">View course</a>
           </article>
-
-          <article class="card">
-            <img src="https://picsum.photos/id/180/400/250" alt="Computer and notes on a desk">
-            <h3>Programming Basics</h3>
-            <p>Start with variables, loops and simple problem solving.</p>
-            <a href="#">View course</a>
-          </article>
-
-          <article class="card">
-            <img src="https://picsum.photos/id/119/400/250" alt="Mathematics notes and a calculator">
-            <h3>Mathematics</h3>
-            <p>Revise algebra, geometry and statistics step by step.</p>
-            <a href="#">View course</a>
-          </article>
-
-          <article class="card">
-            <img src="https://picsum.photos/id/24/400/250" alt="Open book on a table">
-            <h3>English Writing</h3>
-            <p>Improve your grammar, essays and reports.</p>
-            <a href="#">View course</a>
-          </article>
+          <?php endforeach; ?>
         </div>
+      </section>
+
+      <!-- Beginner Courses (array_filter via getCoursesByLevel) -->
+      <section id="beginner">
+        <h2>Beginner Courses</h2>
+        <div class="card-group">
+          <?php foreach ($beginnerCourses as $course): ?>
+          <article class="card">
+            <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+            <h3><?= $course["title"] ?></h3>
+            <p><?= $course["description"] ?></p>
+            <p><strong><?= $course["category"]["Level"] ?></strong> &middot; <?= $course["category"]["Length"] ?></p>
+            <a href="#">View course</a>
+          </article>
+          <?php endforeach; ?>
+        </div>
+      </section>
+
+      <!-- Course at a glance (array_map via getCourseSummaries) + total (array_reduce) -->
+      <section id="glance">
+        <h2>Course at a Glance</h2>
+        <ul>
+          <?php foreach ($courseSummaries as $summary): ?>
+          <li><?= $summary ?></li>
+          <?php endforeach; ?>
+        </ul>
+        <p><strong>Total study time: <?= formatDuration($totalWeeks) ?></strong></p>
       </section>
 
       <!-- Study Materials (Grid) -->
